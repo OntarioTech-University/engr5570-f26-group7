@@ -136,7 +136,7 @@ def tasks_and_models():
             mv = [r for r in same if r["model"] == model]
             print(f"   {model:9} functions {m(mv,'n_functions'):.1f}  highest CC {m(mv,'max_cc'):.1f}  "
                   f"total CC {m(mv,'total_cc'):.1f}  smells {m(mv,'n_smells'):.2f}")
-        # Total complexity up: every usable version, as in the report.
+        # Total complexity up: all versions of the general and extract tasks, and the 96 main function versions of the 32 programs where all three models gave usable code. This gives the 300 versions in the report.
         usable = vers if task != "Main function" else same
         up += sum(float(r["total_cc"]) > float(orig[r["program_id"]]["total_cc"]) for r in usable)
         count += len(usable)

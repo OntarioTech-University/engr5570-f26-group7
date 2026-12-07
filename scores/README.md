@@ -87,10 +87,10 @@ PyExamine needs Python 3.10 or newer, so it runs in its own environment.
 inside this environment.
 
 ```bash
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python radon \
+uv venv --python 3.12 .venv-a2
+uv pip install --python .venv-a2/bin/python radon \
     "code-quality-analyzer @ git+https://github.com/KarthikShivasankar/python_smells_detector@fd6d9f971c8eb577a5686da0e0c283e81edc0695"
-.venv/bin/python scores/run_scoring.py      # about 2 minutes
+.venv-a2/bin/python scores/run_scoring.py      # about 2 minutes
 python3 scores/make_summary.py
 ```
 
@@ -108,7 +108,7 @@ It uses a different PyExamine than A2, on purpose:
 
 | Use | PyExamine | Environment |
 | --- | --- | --- |
-| A2 scores (`run_scoring.py`, `scores.csv`) | 0.2.3, commit `fd6d9f9` | `.venv` |
+| A2 scores (`run_scoring.py`, `scores.csv`) | 0.2.3, commit `fd6d9f9` | `.venv-a2` |
 | A3 analysis (`analyze_tradeoff.py`) | 0.3.0, commit `838b212` | `.venv-a3` |
 
 Version 0.2.3 reports every call to a Python builtin as Potential Shotgun

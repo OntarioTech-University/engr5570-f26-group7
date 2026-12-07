@@ -114,10 +114,10 @@ See `scores/README.md` for the full reason.
 
 ```bash
 # A2 scores, PyExamine 0.2.3
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python radon \
+uv venv --python 3.12 .venv-a2
+uv pip install --python .venv-a2/bin/python radon \
     "code-quality-analyzer @ git+https://github.com/KarthikShivasankar/python_smells_detector@fd6d9f971c8eb577a5686da0e0c283e81edc0695"
-.venv/bin/python scores/run_scoring.py
+.venv-a2/bin/python scores/run_scoring.py
 python scores/make_summary.py
 
 # A3 analysis, PyExamine 0.3.0
