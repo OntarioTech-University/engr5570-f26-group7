@@ -129,7 +129,34 @@ uv pip install --python .venv-a3/bin/python radon \
 .venv-a3/bin/python scores/analyze_tradeoff.py --outputs outputs_task_extract
 ```
 
-## 6. Where the results are
+## 6. Bug injection, rerun and report tables
+
+```bash
+# planted bugs: same seed and same Python version give identical files
+python scripts/inject_bugs.py --seed 5570 --per-program 15
+python -m tests.compare_buggy
+
+# rerun of the general task and its comparison with the first run
+python refactor/run_loop.py --condition single --programs p004 p007 p008 p028 \
+    --models deepseek gpt --out outputs_rerun
+python -m tests.compare_outputs --out outputs_rerun --results difftest_rerun
+python tools/compare_rerun.py
+
+# print every number in the tables of the final report, no API calls
+pip install scipy
+python tools/make_report_tables.py
+```
+
+| Report result | Script | Output |
+| --- | --- | --- |
+| Subject selection | `scripts/build_subjects.py` | `data/` |
+| New test inputs | `scripts/build_new_inputs.py` | `data/new_inputs/` |
+| Behavior of the refactored versions | `refactor/run_loop.py`, `tests/compare_outputs.py` | `outputs*/`, `difftest*/` |
+| Planted bugs | `scripts/inject_bugs.py`, `tests/compare_buggy.py` | `data/buggy/`, `bug_validation/` |
+| Rerun | `tools/compare_rerun.py` | `outputs_rerun/` |
+| Complexity, smells, task and model tables, Wilcoxon tests | `scores/analyze_tradeoff.py`, `tools/make_report_tables.py` | `scores/` |
+
+## 7. Where the results are
 
 | Folder | What it holds |
 | --- | --- |
@@ -137,6 +164,8 @@ uv pip install --python .venv-a3/bin/python radon \
 | `outputs_task_main/` | A3 results, remove globals and top-level code |
 | `outputs_task_extract/` | A3 results, extract short functions |
 | `outputs_pilot_hard/` | Small pilot of the harder tasks on 5 programs |
+| `outputs_rerun/` | Rerun of the general task on 6 versions |
+| `data/buggy/`, `bug_validation/` | Planted bugs and which tests caught them |
 | `difftest*/` | Output comparisons on the new inputs |
 | `scores/` | Complexity and code smell scores |
 | `docs/` | Notes and screenshots for each assignment |
