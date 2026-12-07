@@ -21,10 +21,10 @@ Interface rules followed (Shared Interfaces, Part 3):
   - a time is only comparable when the version passes every hidden test
 
 Needs Python >=3.10 for PyExamine. Setup:
-    uv venv --python 3.12 .venv
-    uv pip install --python .venv/bin/python radon \\
+    uv venv --python 3.12 .venv-a2
+    uv pip install --python .venv-a2/bin/python radon \\
         "code-quality-analyzer @ git+https://github.com/KarthikShivasankar/python_smells_detector@fd6d9f971c8eb577a5686da0e0c283e81edc0695"
-    .venv/bin/python scores/run_scoring.py
+    .venv-a2/bin/python scores/run_scoring.py
 """
 import argparse
 import csv
